@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <title>Manipal University</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ <div class="main-container">
+  <div class="login-box">
+   <div class="left-section">
+
+    <img src="logo.png" class="logo">
+    <h3>WELCOME TO MUJ PORTAL</h3>
+    <h2 id="form-title">Sign In</h2>
+    <div id="username-step">
+     <input type="text" id="username" placeholder="Username" style="width: 250px;">
+     <div class="button-group">
+      <button onclick="sendOTP()">Send OTP</button>
+      <button id="student-login">Student Login</button>
+     </div>
+    </div>
+    <div id="otp-step" style="display: none;">
+     <input type="text" id="otp" placeholder="Enter OTP">
+     <div class="button-group">
+      <button onclick="verifyOTP()">Login</button>
+      <button onclick="resendOTP()">Resend OTP</button>
+     </div>
+    </div>
+    <p id="message" style="color: green;"></p>
+    </div>
+   <div class="right-section">
+    <img src="login-image.png" alt="MUJ Campus">
+   </div>
+
+  </div>
+ </div>
+ <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <img src="logo.png" alt="Manipal University Logo" />
+    </div>
+    <ul class="sidebar-menu">
+      <li><span class="icon">🏠</span> Home</li>
+      <li>Academics</li>
+      <li>Finance</li>
+      <li>Examination</li>
+      <li>Scholarship</li>
+      <li>Notesheet</li>
+      <li>Counselling</li>
+      <li>E-Library</li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+
+    <div class="topbar">
+
+      <!-- Top bar contents like Reports, Search, Profile -->
+      <button class="reports-button" onclick="toggleReportsBox()">Reports ▼</button>
+
+      <!-- White Dropdown Box -->
+      <div id="reports-box" class="reports-box hidden">
+       <div class="reports-columns">
+        <div class="reports-column">
+         <h4>Academics</h4>
+          <ul>
+           <li>Attendance Summary</li>
+          </ul>
+         </div>
+         <div class="reports-column">
+          <h4>Examination</h4>
+          <ul>
+           <li id="internal-marks">Internal Marks</li>
+           <li>Grades</li>
+           <li onclick="loadCgpaContent()">CGPA / GPA & Credits</li>
+           <li id="online-transcript">Online Transcript</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+
+      <input type="text" placeholder="Search..." class="search-input"/>
+      <div class="profile-info">
+        <span class="bell">🔔</span>
+        <span>2428020045 :: NITYA PRAVIN NEERTHADI</span>
+        <span class="user-icon">👤</span>
+      </div>
+    </div>
+
+    <div class="dashboard-body">
+      <div class="notifications">
+        <h2>Notifications</h2>
+      </div>
+      <div class="events" id="main-panel">
+        <h3>List of Events</h3>
+      </div>
+    </div>
+  </div>
+</body>
+<script>
+  document.querySelectorAll(".sidebar-menu li").forEach(item => {
+    item.addEventListener("click", () => {
+      alert("Record not found");
+    });
+  });
+  
+  document.getElementById("internal-marks").addEventListener("click", function () {
+   alert("Record not found");
+  });
+  
+  document.getElementById("online-transcript").addEventListener("click", function () {
+   alert("Record not found");
+  });
+</script>
+</html>
+<script>
+  function toggleReportsBox() {
+    document.getElementById("reports-box").classList.toggle("hidden");
+  }
+  
+  function loadCgpaContent() {
+   document.getElementById("reports-box").classList.add("hidden");
+   
+   const container = document.getElementById("main-panel");
+   container.innerHTML = `
+    <h2 style="border-bottom: 2px solid #c44c00; padding-bottom: 5px;">CGPA & GPA</h2>
+    
+    <h3 style="margin-top: 20px;">Student's CGPA / GPA & Credits</h3>
+    
+    <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+     <thead style="background-color: #f0f0f0; font-size: 14px;">
+      <tr>
+       <th style="padding: 7px;">S. No.</th>
+       <th>Registration No.</th>
+       <th>Student Name</th>
+       <th>CGPA</th>
+       <th>Total Credits</th>
+       <th>Semester 1 GPA</th>
+       <th>Semester 1 Credits</th>
+       <th>Semester 2 GPA</th>
+       <th>Semester 2 Credits</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr style="background-color: #fff2e6;">
+            <td style="text-align: center;">1</td>
+            <td style="text-align: center;">2428020045</td>
+            <td style="text-align: center;">NITYA PRAVIN NEERTHADI</td>
+            <td style="text-align: center; color: red;">8.82</td>
+            <td style="text-align: center; color: red;">40.00</td>
+            <td style="text-align: center;">8.70</td>
+            <td style="text-align: center;">20.00</td>
+            <td style="text-align: center;">8.95</td>
+            <td style="text-align: center;">20.00</td>
+       </tr>
+      </tbody>
+     </table>
+   `;
+  }
+
+  // Optional: close dropdown when clicking outside
+  window.addEventListener("click", function (e) {
+    const box = document.getElementById("reports-box");
+    const button = document.querySelector(".reports-button");
+    if (!box.contains(e.target) && !button.contains(e.target)) {
+      box.classList.add("hidden");
+    }
+  });
+
+  document.querySelectorAll(".sidebar-menu li").forEach(item => {
+    item.addEventListener("click", () => {
+      alert("Record not found");
+    });
+  });
+</script>
